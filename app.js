@@ -126,7 +126,20 @@
     });
     listeners.push(function (id) {
       $$('.tab', box).forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-b') === id)); });
+      var sel = $('.tab[aria-selected="true"]', box);
+      if (sel && box.scrollWidth > box.clientWidth) {
+        var l = sel.offsetLeft - box.offsetLeft - 16;
+        box.scrollTo({ left: Math.max(0, l), behavior: motion ? 'smooth' : 'auto' });
+      }
     });
+    // мягкий край справа, пока есть что листать
+    function fade() {
+      box.classList.toggle('is-more', box.scrollLeft + box.clientWidth < box.scrollWidth - 4);
+      box.classList.toggle('is-less', box.scrollLeft > 4);
+    }
+    box.addEventListener('scroll', fade, { passive: true });
+    window.addEventListener('resize', fade);
+    setTimeout(fade, 0);
   }
 
   /* ===== 2 · оптическая дверца ===== */
@@ -138,24 +151,24 @@
   };
   var SOCRATIC = {
     zashchitnik: [
-      'Это правда про всех людей или про одного человека?',
-      'Что в той истории зависело от вас, а что было его выбором?',
-      'Что бы вы сказали подруге, которая винит себя за чужой поступок?'
+      'Это правда, что вы больше не можете себе доверять, или сейчас просто очень больно?',
+      'Что в той истории зависело от вас, а что было выбором другого человека?',
+      'С какими трудностями вы уже справлялись сами?'
     ],
     udobnaya: [
+      'Это вина или привычка быть хорошей?',
       'Что на самом деле случится, если кто-то немного обидится?',
-      'Чьё это правило: ваше взрослое или из детства?',
-      'Сколько вам стоит эта тишина?'
+      'Чьё это правило: ваше взрослое или из детства?'
     ],
     estafeta: [
-      'Что конкретно рухнет, если одно дело подождёт до января?',
-      'Кто назначил вам эту дистанцию?',
-      'Как вы поймёте, что сделали достаточно?'
+      'Что конкретно пойдёт не так, если одно дело подождёт?',
+      'Какая часть этого груза на самом деле чужая?',
+      'Как вы поймёте, что сделали достаточно хорошо?'
     ],
     konstanta: [
-      'Кто решил, когда начинается настоящая жизнь?',
-      'Что вы знаете о себе сейчас, чего не знали в 25?',
-      'Что из этого года вы перепишете набело?'
+      'Кто решил, что настоящая жизнь начнётся только в паре?',
+      'Что вы откладываете до встречи, хотя можно сделать уже сегодня?',
+      'Где в вашей жизни уже есть тепло и близость?'
     ]
   };
   var Q_AT = [0.18, 0.30, 0.42];
@@ -435,30 +448,73 @@
     else viaUrl(canvas.toDataURL('image/png'));
   });
 
-  /* ===== 5 · план, якоря, протокол ===== */
-  var PHASES = [
-    { t: 'Остановка автопилота', a: 1, b: 4 },
-    { t: 'Корень и границы', a: 5, b: 9 },
+  /* ===== 5 · программа, замер, ежедневные шаги, протокол ===== */
+  var DEFAULT_PHASES = [
+    { t: 'Я замечаю', a: 1, b: 4 },
+    { t: 'Корни и опоры', a: 5, b: 9 },
     { t: 'Сборка чистовика на 2027', a: 10, b: 14 }
   ];
-  var planBox = $('#plan');
+  var planBox = $('#plan'), planGoal = $('#planGoal'), manifest = $('#manifest');
   makeTabs($('#planTabs'));
   var planFirst = true;
   listeners.push(function (id) {
     var days = (CH.plan || {})[id] || [];
-    planBox.innerHTML = PHASES.map(function (ph) {
-      return '<div class="phase"><div class="phase__h"><p class="phase__t">' + ph.t + '</p><p class="phase__days">Дни ' + ph.a + '–' + ph.b + '</p></div>' +
+    var phases = (CH.phases || {})[id] || DEFAULT_PHASES;
+    var goal = (CH.goals || {})[id];
+    planGoal.textContent = goal ? cap(goal) : '';
+    planGoal.hidden = !goal;
+    var man = BR[id] && BR[id].manifesto;
+    manifest.hidden = !man;
+    if (man) manifest.innerHTML = '<p>«' + esc(nb(man)) + '»</p><cite>манифест этой программы</cite>';
+    planBox.innerHTML = phases.map(function (ph) {
+      return '<div class="phase"><div class="phase__h"><p class="phase__t">' + esc(ph.t) + '</p><p class="phase__days">Дни ' + ph.a + '–' + ph.b + '</p></div>' +
         days.filter(function (d) { return d.n >= ph.a && d.n <= ph.b; }).map(function (d) {
-          return '<div class="day"><span class="day__n">' + d.n + '</span><div><p class="day__t">' + esc(d.t) + '</p><p class="day__d">' + esc(d.d) + '</p></div></div>';
+          return '<div class="day"><span class="day__n">' + d.n + '</span><div><p class="day__t">' + esc(d.t) + '</p><p class="day__d">' + esc(d.d) + '</p>' +
+            (d.perm ? '<p class="day__perm">«' + esc(d.perm) + '»</p>' : '') + '</div></div>';
         }).join('') + '</div>';
     }).join('');
     if (!planFirst) { planBox.classList.remove('is-swap'); void planBox.offsetWidth; planBox.classList.add('is-swap'); }
     planFirst = false;
+    renderScale(id);
   });
 
-  $('#tracks').innerHTML = (CH.anchors || []).map(function (a) {
-    return '<li class="track"><span class="track__n">' + a.n + '</span><div><p class="track__t">' + esc(a.t) + '</p><p class="track__w">' + esc(a.when) + '</p></div><span class="track__d">' + esc(a.dur) + '</span></li>';
+  // замер «До и После»: 10 убеждений ветки, ползунки 0–10
+  var scaleList = $('#scaleList'), scaleSum = $('#scaleSum');
+  function renderScale(id) {
+    var items = (BR[id] && BR[id].scale_beliefs) || [];
+    scaleList.innerHTML = items.map(function (t, i) {
+      return '<li class="sc"><label class="sc__t" for="sc' + i + '">' + esc(t) + '</label>' +
+        '<div class="sc__ctl"><input class="sc__r" id="sc' + i + '" type="range" min="0" max="10" step="1" value="5" style="--v:50%">' +
+        '<output class="sc__v" for="sc' + i + '">5</output></div></li>';
+    }).join('');
+    syncScale();
+  }
+  function syncScale() {
+    var rs = $$('.sc__r', scaleList), sum = 0;
+    rs.forEach(function (r) {
+      sum += +r.value;
+      r.style.setProperty('--v', (r.value * 10) + '%');
+      r.nextElementSibling.textContent = r.value;
+    });
+    var avg = rs.length ? (sum / rs.length) : 0;
+    scaleSum.innerHTML = 'Ваш средний балл сейчас: <b>' + avg.toFixed(1).replace('.', ',') + '</b> из 10. В четырнадцатый день вы оцените эти же 10 пунктов и увидите сдвиг.';
+  }
+  scaleList.addEventListener('input', syncScale);
+
+  var DS = (Q.daily_structure && Q.daily_structure.elements) || [];
+  $('#daily').innerHTML = DS.map(function (t, i) {
+    return '<li class="track"><span class="track__n">' + (i + 1) + '</span><div><p class="track__t">' + esc(t.replace(/(\d)-(\d)/g, '$1–$2')) + '</p></div><span class="track__d"></span></li>';
   }).join('');
+
+  // тексты из meta (единый источник правды)
+  var META = Q.meta || {};
+  if (META.hero_subtitle) $('#heroLead').textContent = META.hero_subtitle;
+  if (META.author_display) $('#authorRole').textContent = META.author_display.replace(/^Лилия\.\s*/, '');
+  if (META.education && META.education.length) {
+    $('#eduList').innerHTML = META.education.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('');
+  }
+  if (META.non_medical_disclaimer) $('#footDisclaimer').textContent = META.non_medical_disclaimer;
+  if (META.show_prices_in_site_draft === false && params.get('prices') !== '1') html.classList.remove('prices-on');
   $('#protocol').innerHTML = (CH.protocol || []).map(function (s) {
     return '<li class="step"><p class="step__m">' + s.min + '<small>мин</small></p><div><p class="step__t">' + esc(s.t) + '</p><p class="step__d">' + esc(s.d) + '</p></div></li>';
   }).join('');

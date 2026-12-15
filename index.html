@@ -2,14 +2,14 @@
 <html lang="ru" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Чистовик · спокойная система психолога Лилии на 14 дней</title>
-<meta name="description" content="Спокойная система психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
+<title>Чистовик · Лилия, психолог · комфортная система на 14 дней</title>
+<meta name="description" content="Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
 <meta name="theme-color" content="#131C17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131C17'/%3E%3Cpath d='M18 54V30a14 14 0 0 1 28 0v24' fill='none' stroke='%23CCD6B8' stroke-width='3'/%3E%3Ccircle cx='32' cy='22' r='3' fill='%23CCD6B8'/%3E%3C/svg%3E">
 <meta property="og:title" content="Чистовик · Лилия, психолог">
-<meta property="og:description" content="Спокойная система психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
+<meta property="og:description" content="Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
 <meta property="og:image" content="img/01-hero-ivory-gaze-720.webp">
 <link rel="preload" href="fonts/plexserif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ptrootui-vf.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
     d.classList.add('js');
     d.classList.add(reduce && !forced ? 'motion-off' : 'motion-on');
     if (reduce && !forced) d.classList.add('motion-offer');
-    if (q.get('prices') === '1') d.classList.add('prices-on');
+    if (q.get('prices') !== '0') d.classList.add('prices-on');
   })();
 </script>
 </head>
@@ -40,7 +40,7 @@
   <nav class="bar__nav" aria-label="Разделы">
     <a href="#dverca">Сдвиг</a>
     <a href="#razbor">Разбор</a>
-    <a href="#kto">Кто ведёт</a>
+    <a href="#kto">Обо мне</a>
     <a href="#vnutri">Внутри</a>
     <a href="#formaty">Форматы</a>
   </nav>
@@ -56,12 +56,12 @@
       <p class="kicker hero__kicker" data-rv="line"><span>Лилия · психолог · Москва</span></p>
       <p class="hero__draft" aria-hidden="true" data-rv="line"><span><s>черновик</s></span></p>
       <h1 class="hero__title" data-rv="line"><span>Чистовик</span></h1>
-      <p class="hero__lead" data-rv="line"><span>Спокойная система психолога для отношений и новогодних каникул. Без марафонов и общих чатов.</span></p>
+      <p class="hero__lead" data-rv="line"><span id="heroLead">Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.</span></p>
       <div class="hero__act" data-rv="rise">
         <a class="btn btn--sage" href="#razbor" data-scroll>Пройти разбор за 60 секунд</a>
         <ul class="hero__facts" aria-label="Коротко">
           <li><b>14</b> дней</li>
-          <li><b>15</b> минут в день</li>
+          <li><b>15–20</b> минут в день</li>
           <li>в Telegram</li>
         </ul>
       </div>
@@ -77,7 +77,7 @@
       <div class="hero__lensWrap">
         <svg class="hero__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/></svg>
         <figure class="hero__lens" data-rv="lens">
-          <video class="js-auto" muted loop playsinline preload="metadata" poster="video/01-scene-presence-mirror-poster.jpg" aria-label="Лилия у зеркала, живое видео без звука">
+          <video class="js-auto" muted loop playsinline preload="metadata" poster="video/01-scene-presence-mirror-poster.jpg" aria-label="Я у зеркала, живое видео без звука">
             <source src="video/01-scene-presence-mirror.mp4" type="video/mp4">
           </video>
           <figcaption>живой кадр</figcaption>
@@ -93,7 +93,7 @@
   <div class="door__head wrap">
     <p class="kicker">Сократовский сдвиг</p>
     <h2 class="h2" data-rv="line"><span>Докручиваешь убеждение, и&nbsp;приоткрывается новая дверца</span></h2>
-    <p class="door__intro">Так Лилия описывает живой сократовский диалог: несколько честных вопросов, и мысль, которая держала в узком кадре, раскрывается шире. Выберите сценарий и листайте.</p>
+    <p class="door__intro">Так я работаю в живом сократовском диалоге: несколько честных вопросов, и мысль, которая держала в узком кадре, раскрывается шире. Выберите сценарий и листайте.</p>
     <div class="tabs" role="tablist" aria-label="Сценарии" id="doorTabs"></div>
   </div>
 
@@ -101,7 +101,7 @@
     <div class="door__sticky">
       <div class="door__stage" id="doorStage">
         <div class="door__window" id="doorWindow">
-          <video id="doorVideo" muted loop playsinline preload="none" aria-label="Видеосцена из жизни Лилии без звука"></video>
+          <video id="doorVideo" muted loop playsinline preload="none" aria-label="Видеосцена из моей жизни без звука"></video>
           <div class="door__scrim"></div>
           <div class="door__clean" id="doorClean">
             <p class="door__label">Чистовик</p>
@@ -164,7 +164,7 @@
         </div>
         <div class="result__cta">
           <a class="btn btn--olive" id="resBot" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Забрать голосовые и «Компас эмоций»</a>
-          <span class="draftbadge" id="botBadge" hidden>черновик: бот готовится, ссылка ведёт в Telegram Лилии</span>
+          <span class="draftbadge" id="botBadge" hidden>бот скоро заработает, пока ссылка ведёт в мой Telegram</span>
         </div>
         <button class="linkbtn" id="quizAgain" type="button">Пройти ещё раз</button>
       </div>
@@ -179,41 +179,42 @@
   </div>
 </section>
 
-<!-- 4 · КТО ВЕДЁТ -->
+<!-- 4 · ОБО МНЕ -->
 <section class="who" id="kto" data-theme="light">
   <div class="wrap who__grid">
     <figure class="who__main" data-rv="door">
       <picture>
         <source media="(max-width: 700px)" srcset="img/02-hero-ivory-direct-640.webp">
-        <img src="img/02-hero-ivory-direct.webp" width="1000" height="1333" loading="lazy" alt="Лилия смотрит прямо в камеру, студийный портрет">
+        <img src="img/02-hero-ivory-direct.webp" width="1000" height="1333" loading="lazy" alt="Студийный портрет, прямой взгляд в камеру">
       </picture>
     </figure>
 
     <div class="who__text">
-      <p class="kicker">Кто ведёт</p>
+      <p class="kicker">Обо мне</p>
       <h2 class="who__name" data-rv="line"><span id="authorName">Лилия</span></h2>
-      <p class="who__role">Психолог. Интегративный подход: живой сократовский диалог КПТ и эмоционально-образный подход (ЭОТ).</p>
+      <p class="who__role" id="authorRole">Психолог в интегративном подходе. Когнитивно-поведенческая терапия, эмоционально-образный подход, телесный терапевт.</p>
 
       <dl class="facts">
-        <div><dt>44</dt><dd>года, живёт и работает в Москве</dd></div>
-        <div><dt>15</dt><dd>лет в браке и экологичный развод, который она прошла сама</dd></div>
+        <div><dt>44</dt><dd>года, живу и работаю в Москве</dd></div>
+        <div><dt>15</dt><dd>лет в браке и экологичный развод, который я прошла сама</dd></div>
         <div><dt>12+</dt><dd>лет собственной личной работы с психологом</dd></div>
       </dl>
 
-      <p class="who__p">Лилия работает с тем, что происходит в отношениях сейчас: вина перед близкими, недоверие после измены, усталость от вечной гонки, страх тишины. Она задаёт вопросы, на которые человек отвечает сам, и помогает увидеть, откуда тянется привычный сценарий.</p>
+      <p class="who__p">Я работаю с тем, что происходит в отношениях сейчас: вина перед близкими, недоверие к себе после боли, привычка всё тащить самой, тоска в ожидании. Задаю вопросы, на которые вы отвечаете сами, подключаю тело и образы и помогаю увидеть, откуда тянется привычный сценарий.</p>
 
       <div class="who__edu">
         <p class="who__label">Учёба</p>
-        <ul>
+        <ul id="eduList">
           <li>Институт Результативной Психологии и Психотерапии</li>
           <li>Программы Московского института психоанализа</li>
           <li>Курс КПТ в Институте им. Б. Д. Карвасарского</li>
+          <li>Курс «Телесно-ориентированная терапия», институт «Образ мысли»</li>
         </ul>
       </div>
 
       <div class="bounds">
         <p class="who__label">Границы работы</p>
-        <p>Индивидуально, со взрослыми 18+. Без работы с парами, детьми, зависимостями и РПП.</p>
+        <p>Работаю индивидуально, со взрослыми 18+. Не работаю с парами, детьми, зависимостями и РПП.</p>
       </div>
     </div>
   </div>
@@ -222,17 +223,17 @@
     <figure class="who__ruffle" data-rv="door">
       <picture>
         <source media="(max-width: 700px)" srcset="img/07-editorial-ivory-ruffle-640.webp">
-        <img src="img/07-editorial-ivory-ruffle.webp" width="1000" height="1500" loading="lazy" alt="Лилия в молочной блузе с воланами на тёмном фоне">
+        <img src="img/07-editorial-ivory-ruffle.webp" width="1000" height="1500" loading="lazy" alt="Студийный портрет в молочной блузе с воланами на тёмном фоне">
       </picture>
     </figure>
     <div class="who__quote">
       <p class="who__label">Эстетика как опора</p>
       <p class="who__big" data-rv="line"><span>Большой театр, красивая чашка кофе, прогулка без спешки.</span></p>
-      <p class="who__p">Поэтому в маршруте есть тихие дни без разборов: одно красивое действие только для себя возвращает вкус к жизни.</p>
+      <p class="who__p">Поэтому в моих программах есть тихие дни без разборов: одно красивое действие только для себя возвращает вкус к жизни.</p>
     </div>
     <figure class="who__parlor" data-rv="door">
       <img src="img/08-moscow-parlor.webp" width="1000" height="1000" loading="lazy" alt="Тихая московская гостиная в старой усадьбе, зимнее окно">
-      <figcaption>Москва, тихая гостиная</figcaption>
+      <figcaption>Моя Москва, тихая гостиная</figcaption>
     </figure>
   </div>
 </section>
@@ -241,17 +242,30 @@
 <section class="inside" id="vnutri" data-theme="light">
   <div class="wrap">
     <p class="kicker">Что внутри «Чистовика»</p>
-    <h2 class="h2" data-rv="line"><span>14 дней по 15 минут. Свой маршрут под&nbsp;ваш сценарий</span></h2>
-    <p class="inside__lead">План открывается по вашей ветке. Переключайте сценарии и смотрите шаги по дням.</p>
+    <h2 class="h2" data-rv="line"><span>14 дней по 15–20 минут. Свой маршрут под&nbsp;ваш сценарий</span></h2>
+    <p class="inside__lead">Каждый день моё аудио на 5–7 минут, вопрос дня, практика, действие в жизни и фраза-разрешение. Переключайте сценарии и смотрите шаги по дням.</p>
 
-    <div class="tabs tabs--light" role="tablist" aria-label="Ветки плана" id="planTabs"></div>
+    <div class="tabs tabs--light" role="tablist" aria-label="Ветки программы" id="planTabs"></div>
+    <div class="plan__intro" id="planIntro" aria-live="polite">
+      <p class="plan__goal" id="planGoal"></p>
+      <blockquote class="manifest" id="manifest" hidden></blockquote>
+    </div>
     <div class="plan" id="plan" aria-live="polite"></div>
 
+    <div class="scale" id="scale">
+      <div class="scale__head">
+        <h3 class="h3">Замер «До и После» · 0–10</h3>
+        <p class="muted">В первый день вы оцениваете 10 убеждений своей ветки от 0 до 10, в четырнадцатый проходите замер снова и видите сдвиг в цифрах. Попробуйте прямо сейчас.</p>
+      </div>
+      <ol class="scale__list" id="scaleList"></ol>
+      <p class="scale__sum" id="scaleSum" aria-live="polite"></p>
+    </div>
+
     <div class="inside__pair">
-      <div class="anchors">
-        <h3 class="h3">8 аудио-якорей на трудные минуты</h3>
-        <p class="muted">Короткие записи голосом Лилии, по 3–5 минут. Включаете в моменте, когда накрыло.</p>
-        <ol class="tracks" id="tracks"></ol>
+      <div class="daily">
+        <h3 class="h3">Каждый день · 5 шагов</h3>
+        <p class="muted">15–20 минут в своём темпе. Телесные практики встроены в каждый день, чтобы опора закреплялась и в теле.</p>
+        <ol class="tracks" id="daily"></ol>
       </div>
       <div class="protocol">
         <h3 class="h3">Протокол снятия вины за 10 минут</h3>
@@ -261,7 +275,7 @@
           <p class="bump__label">Можно добавить</p>
           <p class="bump__name">«Застолье без вины и срывов»</p>
           <p class="bump__text" id="bumpText"></p>
-          <p class="bump__price"><span class="price-off">стоимость на согласовании</span><span class="price-on">+990 ₽</span></p>
+          <p class="bump__price"><span class="price-off">стоимость уточняется</span><span class="price-on">+990 ₽</span></p>
         </div>
       </div>
     </div>
@@ -269,11 +283,11 @@
     <!-- плеер -->
     <div class="voice dark" id="voice">
       <figure class="voice__photo">
-        <img src="img/06-bw-intimate-smile.webp" width="800" height="1067" loading="lazy" alt="Лилия, тёплый чёрно-белый портрет с улыбкой">
+        <img src="img/06-bw-intimate-smile.webp" width="800" height="1067" loading="lazy" alt="Тёплый чёрно-белый портрет с улыбкой">
       </figure>
       <div class="voice__body">
-        <p class="kicker kicker--sage">Голос Лилии · 33 секунды</p>
-        <p class="voice__title">Фрагмент из её Telegram-канала, выпуск «Про женские инициации»</p>
+        <p class="kicker kicker--sage">Послушайте мой голос · 33 секунды</p>
+        <p class="voice__title">Фрагмент из моего Telegram-канала, выпуск «Про женские инициации»</p>
         <div class="player">
           <button class="player__btn" id="playBtn" type="button" aria-label="Слушать" aria-pressed="false">
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -303,7 +317,7 @@
           <source src="video/05-scene-sea-breath.mp4" type="video/mp4">
         </video>
       </figure>
-      <p class="formats__note"><span class="price-off">Стоимость утверждается на старте · ранняя запись</span><span class="price-on draftbadge draftbadge--dark">черновик цен на согласовании с Лилией</span></p>
+      <p class="formats__note"><span class="price-off">Стоимость уточняется · ранняя запись</span><span class="price-on">Новогодние цены действуют до 30 декабря. С 12 января стоимость выше.</span></p>
     </div>
 
     <div class="formats__list">
@@ -313,13 +327,15 @@
           <p class="tier__price"><span class="price-on"><b>2 990 ₽</b><small>до 30 декабря · с 12 января 4 500 ₽</small></span></p>
         </header>
         <ul class="tier__list">
-          <li>14-дневный план под ваш сценарий, доступ ко всем четырём веткам</li>
-          <li>8 аудио-якорей голосом Лилии на трудные минуты</li>
+          <li>14-дневная программа по вашему сценарию, доступ ко всем четырём веткам</li>
+          <li>14 моих аудио по 5–7 минут, по одному на каждый день</li>
+          <li>Каждый день: вопрос, телесная или письменная практика, действие и фраза-разрешение</li>
+          <li>Замер «До и После» от 0 до 10 в первый и последний день</li>
           <li>КПТ-протокол снятия вины за 10 минут</li>
           <li>Бонус из архива: выпуск «Про женские инициации» с вопросами для разбора</li>
         </ul>
-        <p class="tier__add">Можно добавить «Застолье без вины и срывов»: 3 КПТ-скрипта на колкости родных и карта границ на 31 декабря – 11 января<span class="price-on"> · +990 ₽</span></p>
-        <a class="btn btn--sage tier__btn" data-bot="site_baza" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Предварительная запись</a>
+        <p class="tier__add">Можно добавить «Застолье без вины и срывов»: 3 КПТ-скрипта на колкости родных и карта границ на 31 декабря и каникулы<span class="price-on"> · +990 ₽</span></p>
+        <a class="btn btn--sage tier__btn" data-bot="site_baza" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Выбрать формат</a>
       </article>
 
       <article class="tier">
@@ -331,7 +347,7 @@
           <li>Два полных доступа к «Чистой базе»</li>
           <li>Именной PDF-сертификат с кнопкой активации в боте</li>
         </ul>
-        <a class="btn btn--sage tier__btn" data-bot="site_duo" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Предварительная запись</a>
+        <a class="btn btn--sage tier__btn" data-bot="site_duo" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Выбрать формат</a>
       </article>
 
       <article class="tier tier--deep">
@@ -342,15 +358,15 @@
         <ul class="tier__list">
           <li>Всё из «Чистой базы»</li>
           <li>Анкета из 10 вопросов в боте</li>
-          <li>Карта вашего сценария, которую лично проверяет Лилия, в PDF</li>
-          <li>Её голосовой разбор на 4–6 минут в Telegram в течение 24 часов</li>
+          <li>Карта вашего сценария в PDF, которую я лично проверяю</li>
+          <li>Мой голосовой разбор на 4–6 минут в Telegram в течение 24 часов</li>
           <li>Тихий трекер на 7 дней каникул, в 10:00 и 20:00</li>
         </ul>
         <p class="tier__add price-on">Зачёт 12 900 ₽ действует только при переходе до 15 января на пакет от 4 личных сессий по 10 000 ₽. В разовую сессию не зачитывается.</p>
-        <a class="btn btn--sage tier__btn" data-bot="site_razbor" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Предварительная запись</a>
+        <a class="btn btn--sage tier__btn" data-bot="site_razbor" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Выбрать формат</a>
       </article>
 
-      <p class="bridge">Личная работа 1:1 с Лилией: 3–5 мест до 25 декабря или бронь на 12–15 января. <a data-bot="site_1on1" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Спросить о месте</a></p>
+      <p class="bridge">Личная работа со мной 1:1: 3–5 мест до 25 декабря<span class="price-on"> (8 000–10 000 ₽)</span> или бронь на 12–15 января<span class="price-on"> с депозитом 5 000 ₽</span>. <a data-bot="site_1on1" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Спросить о месте</a></p>
     </div>
   </div>
 </section>
@@ -362,29 +378,29 @@
       <p class="kicker">Вопросы</p>
       <h2 class="h2" data-rv="line"><span>Коротко о&nbsp;главном</span></h2>
       <figure class="faq__photo" data-rv="door">
-        <img src="img/05-bw-serene-drape.webp" width="900" height="1350" loading="lazy" alt="Лилия, спокойный чёрно-белый портрет с закрытыми глазами">
+        <img src="img/05-bw-serene-drape.webp" width="900" height="1350" loading="lazy" alt="Спокойный чёрно-белый портрет с закрытыми глазами">
       </figure>
     </div>
     <div class="faq__list">
       <details>
         <summary>Это марафон с общим чатом?</summary>
-        <p>Общих чатов и созвонов по расписанию нет. Вы проходите план в своём темпе, все материалы приходят в Telegram-бот.</p>
+        <p>Общих чатов и созвонов по расписанию нет. Вы проходите программу в своём темпе, а все материалы и мои аудио приходят в Telegram-бот.</p>
       </details>
       <details>
         <summary>Сколько времени в день нужно?</summary>
-        <p>Около 15 минут. Маршрут рассчитан на 14 дней и спокойно ложится на декабрь и каникулы 1–11 января.</p>
+        <p>Около 15–20 минут: моё аудио на 5–7 минут и короткая практика. Программа рассчитана на 14 дней и спокойно ложится на декабрь и каникулы 1–11 января.</p>
       </details>
       <details>
         <summary>Как понять, какая ветка моя?</summary>
-        <p>Пройдите разбор за 60 секунд выше. Бот откроет план по вашему сценарию, остальные три ветки тоже останутся доступны.</p>
+        <p>Пройдите разбор за 60 секунд выше. Бот откроет программу по вашему сценарию, остальные три ветки тоже останутся доступны.</p>
       </details>
       <details>
         <summary>Можно прийти вместе с партнёром?</summary>
-        <p>Лилия работает индивидуально со взрослыми 18+. С парами, детьми, зависимостями и РПП она не работает.</p>
+        <p>Я работаю индивидуально со взрослыми 18+. С парами, детьми, зависимостями и РПП я не работаю.</p>
       </details>
       <details>
         <summary>Чем «Чистовой разбор» отличается от базы?</summary>
-        <p>В разборе Лилия лично смотрит вашу анкету и записывает голосовой разбор на 4–6 минут. Вы получаете карту своего сценария в PDF за 24 часа.</p>
+        <p>В разборе я лично смотрю вашу анкету и записываю голосовой разбор на 4–6 минут. Карту своего сценария в PDF вы получаете за 24 часа.</p>
       </details>
     </div>
   </div>
@@ -399,9 +415,9 @@
       <p class="foot__who"><span class="js-author">Лилия</span>, психолог · <a href="https://t.me/lilu_zep" target="_blank" rel="noopener">Telegram</a></p>
     </div>
     <div class="foot__legal">
-      <p>Информационно-консультационные материалы и психологическое сопровождение. Не являются медицинской помощью. Работа ведётся индивидуально со взрослыми 18+.</p>
-      <p>Публичная оферта и политика обработки персональных данных будут опубликованы до старта продаж. Реквизиты добавим сюда же.</p>
-      <p class="foot__small">Черновик сайта для согласования · © 2026 · <button class="linkbtn linkbtn--dark" id="priceToggle" type="button">показать черновик цен</button></p>
+      <p id="footDisclaimer">Информационно-консультационные материалы и психологическое сопровождение. Не являются медицинской помощью. Работаю индивидуально со взрослыми 18+.</p>
+      <p>Публичная оферта и политика обработки персональных данных будут опубликованы до старта продаж. Реквизиты добавлю сюда же.</p>
+      <p class="foot__small">Черновик сайта для согласования · © 2026</p>
     </div>
   </div>
 </footer>
