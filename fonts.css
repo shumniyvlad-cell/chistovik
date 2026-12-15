@@ -1,0 +1,47 @@
+/* Шрифты локально, без внешних CDN.
+   IBM Plex Serif (OFL) 400/500/600 + Italic 400/500 и PT Root UI VF (OFL, Paratype) 300–700.
+   Сабсет: латиница + кириллица + пунктуация + нативный ₽ (U+20BD), № и стрелки. */
+
+@font-face {
+  font-family: 'Plex Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plexserif-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plex Serif';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/plexserif-medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plex Serif';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/plexserif-semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plex Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plexserif-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plex Serif';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/plexserif-mediumitalic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'PT Root UI';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('./fonts/ptrootui-vf.woff2') format('woff2-variations'),
+       url('./fonts/ptrootui-vf.woff2') format('woff2');
+}
