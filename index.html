@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Чистовик · Лилия, психолог · комфортная система на 14 дней</title>
+<title>Чистовик · Лилия Никитина, психолог · комфортная система на 14 дней</title>
 <meta name="description" content="Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
 <meta name="theme-color" content="#131C17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131C17'/%3E%3Cpath d='M18 54V30a14 14 0 0 1 28 0v24' fill='none' stroke='%23CCD6B8' stroke-width='3'/%3E%3Ccircle cx='32' cy='22' r='3' fill='%23CCD6B8'/%3E%3C/svg%3E">
-<meta property="og:title" content="Чистовик · Лилия, психолог">
+<meta property="og:title" content="Чистовик · Лилия Никитина, психолог">
 <meta property="og:description" content="Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.">
 <meta property="og:image" content="img/lilia-og.jpg">
 <link rel="preload" href="fonts/plexserif-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,7 +35,7 @@
 <header class="bar" id="bar">
   <a class="bar__brand" href="#top" aria-label="Чистовик, в начало">
     <span class="bar__mark">Чистовик</span>
-    <span class="bar__who">Лилия · психолог</span>
+    <span class="bar__who"><span class="js-author">Лилия Никитина</span> · психолог</span>
   </a>
   <nav class="bar__nav" aria-label="Разделы">
     <a href="#dverca">Сдвиг</a>
@@ -53,7 +53,7 @@
 <section class="hero dark" id="hero" data-theme="dark">
   <div class="hero__grid wrap">
     <div class="hero__copy">
-      <p class="kicker hero__kicker" data-rv="line"><span>Лилия · психолог · Москва</span></p>
+      <p class="kicker hero__kicker" data-rv="line"><span><span class="js-author">Лилия Никитина</span> · психолог · Москва</span></p>
       <p class="hero__draft" aria-hidden="true" data-rv="line"><span><s>черновик</s></span></p>
       <h1 class="hero__title" data-rv="line"><span>Чистовик</span></h1>
       <p class="hero__lead" data-rv="line"><span id="heroLead">Комфортная система от психолога для отношений и новогодних каникул. Без марафонов и общих чатов.</span></p>
@@ -191,7 +191,7 @@
 
     <div class="who__text">
       <p class="kicker">Обо мне</p>
-      <h2 class="who__name" data-rv="line"><span id="authorName">Лилия</span></h2>
+      <h2 class="who__name" data-rv="line"><span id="authorName">Лилия Никитина</span></h2>
       <p class="who__role" id="authorRole">Психолог в интегративном подходе. Когнитивно-поведенческая терапия, эмоционально-образный подход, телесный терапевт.</p>
 
       <dl class="facts">
@@ -255,10 +255,25 @@
     <div class="scale" id="scale">
       <div class="scale__head">
         <h3 class="h3">Замер «До и После» · 0–10</h3>
-        <p class="muted">В первый день вы оцениваете 10 убеждений своей ветки от 0 до 10, в четырнадцатый проходите замер снова и видите сдвиг в цифрах. Попробуйте прямо сейчас.</p>
+        <p class="muted">В первый день вы оцениваете 10 утверждений своей ветки от 0 до 10, в четырнадцатый проходите замер снова и видите сдвиг в цифрах. Попробуйте прямо сейчас.</p>
+        <p class="scale__legend" id="scaleLegend"></p>
       </div>
+      <p class="scale__mode" id="scaleMode" hidden></p>
       <ol class="scale__list" id="scaleList"></ol>
       <p class="scale__sum" id="scaleSum" aria-live="polite"></p>
+      <div class="scale__act">
+        <button class="btn btn--olive" id="scaleSave" type="button">Зафиксировать замер «До» и показать результат</button>
+      </div>
+      <div class="scale__res" id="scaleRes" hidden aria-live="polite">
+        <p class="scale__resLabel" id="scaleResLabel">Ваш замер «До»</p>
+        <p class="scale__resBig" id="scaleResBig"></p>
+        <p class="scale__resText" id="scaleResText"></p>
+        <p class="scale__resNote">Ваш замер «До» сохранён на этом устройстве. В Telegram-боте вы пройдёте те же 10 утверждений в 1-й и 14-й день и увидите разницу в цифрах по каждому пункту.</p>
+        <div class="scale__resAct">
+          <button class="btn btn--ghost" id="scaleCompare" type="button">Сравнить с замером «После»</button>
+          <button class="linkbtn" id="scaleReset" type="button">Сбросить замер</button>
+        </div>
+      </div>
     </div>
 
     <div class="inside__pair">
@@ -313,8 +328,8 @@
       <p class="kicker kicker--sage">Форматы участия</p>
       <h2 class="h2 h2--light" data-rv="line"><span>Выберите, сколько поддержки вам нужно</span></h2>
       <figure class="formats__arch" data-rv="door">
-        <video class="js-auto" muted loop playsinline preload="none" poster="video/05-scene-sea-breath-poster.jpg" aria-label="Спокойные волны у берега, видео без звука">
-          <source src="video/05-scene-sea-breath.mp4" type="video/mp4">
+        <video class="js-auto" muted loop playsinline preload="none" poster="video/scene-office-tea-poster.jpg" aria-label="Я в кабинете с чашкой чая, видео без звука">
+          <source src="video/scene-office-tea.mp4" type="video/mp4">
         </video>
       </figure>
       <p class="formats__note"><span class="price-off">Стоимость уточняется · ранняя запись</span><span class="price-on">Новогодние цены действуют до 30 декабря. С 12 января стоимость выше.</span></p>
@@ -366,7 +381,7 @@
         <a class="btn btn--sage tier__btn" data-bot="site_razbor" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Выбрать формат</a>
       </article>
 
-      <p class="bridge">Личная работа со мной 1:1: 3–5 мест до 25 декабря<span class="price-on"> (8 000–10 000 ₽)</span> или бронь на 12–15 января<span class="price-on"> с депозитом 5 000 ₽</span>. <a data-bot="site_1on1" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Спросить о месте</a></p>
+      <p class="bridge"><span class="price-on" id="oneOnOne">Личная сессия 1:1: 8 000 ₽ до 25 декабря (3–5 мест), с 12 января новая ставка 10 000 ₽ (бронь места депозитом 5 000 ₽).</span><span class="price-off">Личная работа со мной 1:1: 3–5 мест до 25 декабря или бронь на 12–15 января.</span> <a data-bot="site_1on1" href="https://t.me/lilu_zep" target="_blank" rel="noopener">Спросить о месте</a></p>
     </div>
   </div>
 </section>
@@ -412,7 +427,7 @@
   <div class="wrap foot__grid">
     <div>
       <p class="foot__mark">Чистовик</p>
-      <p class="foot__who"><span class="js-author">Лилия</span>, психолог · <a href="https://t.me/lilu_zep" target="_blank" rel="noopener">Telegram</a></p>
+      <p class="foot__who"><span class="js-author">Лилия Никитина</span>, психолог · <a href="https://t.me/lilu_zep" target="_blank" rel="noopener">Telegram</a></p>
     </div>
     <div class="foot__legal">
       <p id="footDisclaimer">Информационно-консультационные материалы и психологическое сопровождение. Не являются медицинской помощью. Работаю индивидуально со взрослыми 18+.</p>

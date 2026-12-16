@@ -5,7 +5,6 @@
   /* ===== настройки, которые меняются одной строкой ===== */
   var BOT_USERNAME = '';            // впиши, например, 'lilia_chistovik_bot' после регистрации в BotFather
   var FALLBACK_TG = 'https://t.me/lilu_zep';
-  var AUTHOR_SURNAME = '';          // 'Зепалова' или 'Никитина', когда Лилия выберет
 
   var CH = window.CH || {};
   var Q = CH.quiz || {};
@@ -28,6 +27,8 @@
   }
 
   /* ===== имя ===== */
+  var META0 = (Q.meta || {});
+  var AUTHOR_SURNAME = META0.author_surname || 'Никитина'; // утверждено 16.12: Лилия Никитина
   var fullName = AUTHOR_SURNAME ? 'Лилия ' + AUTHOR_SURNAME : 'Лилия';
   var nameEl = $('#authorName'); if (nameEl) nameEl.textContent = fullName;
   $$('.js-author').forEach(function (el) { el.textContent = fullName; });
@@ -146,9 +147,10 @@
   var SCENES = {
     zashchitnik: '03-scene-dialogue-burgundy',
     udobnaya: '02-scene-dialogue-emerald',
-    estafeta: '05-scene-sea-breath',
-    konstanta: '04-scene-bolshoi-ballet'
+    estafeta: '04-scene-bolshoi-ballet',
+    konstanta: 'scene-winter-borzoi'
   };
+  var SCENE_POS = { konstanta: '65% 6%' };
   var SOCRATIC = {
     zashchitnik: [
       'Это правда, что вы больше не можете себе доверять, или сейчас просто очень больно?',
@@ -191,6 +193,7 @@
     var name = SCENES[id];
     var wasPlaying = !dVideo.paused;
     dVideo.poster = 'video/' + name + '-poster.jpg';
+    dVideo.style.objectPosition = SCENE_POS[id] || '';
     dVideo.src = 'video/' + name + '.mp4';
     if (wasPlaying || (doorVisible && motion)) { var pr = dVideo.play(); if (pr && pr.catch) pr.catch(function () {}); }
     renderDoor(doorP);
@@ -478,28 +481,114 @@
     renderScale(id);
   });
 
-  // замер «До и После»: 10 убеждений ветки, ползунки 0–10
-  var scaleList = $('#scaleList'), scaleSum = $('#scaleSum');
+  // замер «До и После»: 10 утверждений ветки, ползунки 0–10, замер «До» хранится в localStorage
+  var scaleList = $('#scaleList'), scaleSum = $('#scaleSum'), scaleLegend = $('#scaleLegend'), scaleMode = $('#scaleMode');
+  var scaleSave = $('#scaleSave'), scaleRes = $('#scaleRes'), scaleResBig = $('#scaleResBig'), scaleResText = $('#scaleResText');
+  var scaleCompare = $('#scaleCompare'), scaleReset = $('#scaleReset');
+  var sc = { id: null, mode: 'before', saved: null };
+  function fmt1(n) { return n.toFixed(1).replace('.', ','); }
+  function skey(id) { return 'chistovik_scale_before_' + id; }
+  function loadSaved(id) { try { return JSON.parse(localStorage.getItem(skey(id)) || 'null'); } catch (e) { return null; } }
+  function storeSaved(id, v) { try { v ? localStorage.setItem(skey(id), JSON.stringify(v)) : localStorage.removeItem(skey(id)); } catch (e) {} }
+  function higher(id) { return (BR[id] && BR[id].scale_direction) === 'higher_is_better'; }
+  function avgOf(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : 0; }
+  function values() { return $$('.sc__r', scaleList).map(function (r) { return +r.value; }); }
+
   function renderScale(id) {
+    sc.id = id; sc.saved = loadSaved(id);
     var items = (BR[id] && BR[id].scale_beliefs) || [];
+    var hi = higher(id);
+    scaleLegend.innerHTML = '<b>0</b> значит «совсем не про меня», <b>10</b> значит «полностью про меня». ' +
+      (hi ? 'В этой ветке высокий балл означает высокую опору и доверие себе: к 14-му дню балл растёт.'
+          : 'В этой ветке высокий балл означает, что сценарий звучит сильно: к 14-му дню балл снижается, и внутри становится свободнее.');
+    var start = sc.saved && sc.saved.scores && sc.saved.scores.length === items.length ? sc.saved.scores : null;
+    if (!start) sc.saved = null;
     scaleList.innerHTML = items.map(function (t, i) {
-      return '<li class="sc"><label class="sc__t" for="sc' + i + '">' + esc(t) + '</label>' +
-        '<div class="sc__ctl"><input class="sc__r" id="sc' + i + '" type="range" min="0" max="10" step="1" value="5" style="--v:50%">' +
-        '<output class="sc__v" for="sc' + i + '">5</output></div></li>';
+      var v = start ? start[i] : 5;
+      return '<li class="sc"><label class="sc__t" for="sc' + i + '">' + esc(nb(t)) + '</label>' +
+        '<div class="sc__ctl"><span class="sc__was" hidden></span><input class="sc__r" id="sc' + i + '" type="range" min="0" max="10" step="1" value="' + v + '">' +
+        '<output class="sc__v" for="sc' + i + '">' + v + '</output></div></li>';
     }).join('');
+    setMode(sc.saved ? 'saved' : 'before');
+  }
+
+  function setMode(m) {
+    sc.mode = m;
+    var rs = $$('.sc__r', scaleList);
+    rs.forEach(function (r, i) {
+      r.disabled = m === 'saved';
+      var was = r.previousElementSibling;
+      was.hidden = m !== 'after';
+      if (m === 'after') was.textContent = 'до ' + sc.saved.scores[i];
+    });
+    scaleList.classList.toggle('is-locked', m === 'saved');
+    scaleSave.hidden = m !== 'before';
+    scaleRes.hidden = m === 'before';
+    scaleMode.hidden = m !== 'after';
+    scaleMode.textContent = m === 'after' ? 'Замер «После»: подвигайте ползунки так, как чувствуете сейчас. Метка «до» показывает ваш первый замер.' : '';
+    scaleCompare.textContent = m === 'after' ? 'Вернуться к замеру «До»' : 'Сравнить с замером «После»';
+    if (m === 'saved' && sc.saved) {
+      rs.forEach(function (r, i) { r.value = sc.saved.scores[i]; });
+      paintResult();
+    }
     syncScale();
   }
+
+  function paintResult() {
+    var a = sc.saved.avg, hi = higher(sc.id), t;
+    scaleResBig.innerHTML = fmt1(a) + ' <small>из 10</small>';
+    if (hi) {
+      t = a >= 7 ? 'Опора уже заметна: многое из этого про вас. Программа поможет закрепить её.'
+        : a >= 4 ? 'Опора есть, но ей нужна поддержка. За 14 дней мы её усилим.'
+        : 'Сейчас опоры мало, и это нормальная точка старта. Начнём с бережных шагов.';
+      t += ' В этой ветке чем выше балл на 14-й день, тем сильнее сдвиг.';
+    } else {
+      t = a >= 7 ? 'Сценарий сейчас звучит громко и забирает много сил. Именно с этой точки сдвиг заметен быстрее всего.'
+        : a >= 4 ? 'Сценарий заметен в части ситуаций. За 14 дней мы разберём, где именно он включается.'
+        : 'Сценарий звучит тихо. Программа поможет закрепить эту свободу.';
+      t += ' В этой ветке чем ниже балл на 14-й день, тем спокойнее и свободнее внутри.';
+    }
+    scaleResText.textContent = t;
+  }
+
   function syncScale() {
-    var rs = $$('.sc__r', scaleList), sum = 0;
+    var rs = $$('.sc__r', scaleList);
     rs.forEach(function (r) {
-      sum += +r.value;
       r.style.setProperty('--v', (r.value * 10) + '%');
       r.nextElementSibling.textContent = r.value;
     });
-    var avg = rs.length ? (sum / rs.length) : 0;
-    scaleSum.innerHTML = 'Ваш средний балл сейчас: <b>' + avg.toFixed(1).replace('.', ',') + '</b> из 10. В четырнадцатый день вы оцените эти же 10 пунктов и увидите сдвиг.';
+    var avg = avgOf(values());
+    scaleSum.classList.remove('is-good', 'is-bad');
+    if (sc.mode === 'after' && sc.saved) {
+      var d = avg - sc.saved.avg, hi = higher(sc.id);
+      var good = hi ? d > 0.05 : d < -0.05, bad = hi ? d < -0.05 : d > 0.05;
+      scaleSum.innerHTML = 'Было <b>' + fmt1(sc.saved.avg) + '</b> → Стало <b>' + fmt1(avg) + '</b> · сдвиг ' + (d > 0 ? '+' : d < 0 ? '−' : '') + fmt1(Math.abs(d)) + '. ' +
+        (good ? 'Сдвиг в нужную сторону.' : bad ? 'Пока сдвиг в другую сторону, это тоже важная информация.' : 'Пока без заметных изменений.');
+      if (good) scaleSum.classList.add('is-good');
+      if (bad) scaleSum.classList.add('is-bad');
+      scaleSum.hidden = false;
+    } else if (sc.mode === 'before') {
+      scaleSum.innerHTML = 'Ваш средний балл сейчас: <b>' + fmt1(avg) + '</b> из 10.';
+      scaleSum.hidden = false;
+    } else {
+      scaleSum.hidden = true;
+    }
   }
   scaleList.addEventListener('input', syncScale);
+  scaleSave.addEventListener('click', function () {
+    var v = values();
+    sc.saved = { date: new Date().toISOString().slice(0, 10), scores: v, avg: avgOf(v) };
+    storeSaved(sc.id, sc.saved);
+    setMode('saved');
+    scaleRes.classList.remove('is-new'); void scaleRes.offsetWidth; scaleRes.classList.add('is-new');
+    var top = scaleRes.getBoundingClientRect().top + window.scrollY - 120;
+    if (scaleRes.getBoundingClientRect().top > innerHeight * 0.7) window.scrollTo({ top: top, behavior: motion ? 'smooth' : 'auto' });
+  });
+  scaleCompare.addEventListener('click', function () { setMode(sc.mode === 'after' ? 'saved' : 'after'); });
+  scaleReset.addEventListener('click', function () {
+    storeSaved(sc.id, null);
+    renderScale(sc.id);
+  });
 
   var DS = (Q.daily_structure && Q.daily_structure.elements) || [];
   $('#daily').innerHTML = DS.map(function (t, i) {
@@ -514,6 +603,8 @@
     $('#eduList').innerHTML = META.education.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('');
   }
   if (META.non_medical_disclaimer) $('#footDisclaimer').textContent = META.non_medical_disclaimer;
+  var p11 = Q.offers && Q.offers.personal_1on1;
+  if (p11 && p11.summary_line) $('#oneOnOne').textContent = p11.summary_line.replace(/\.?$/, '.');
   if (META.show_prices_in_site_draft === false && params.get('prices') !== '1') html.classList.remove('prices-on');
   $('#protocol').innerHTML = (CH.protocol || []).map(function (s) {
     return '<li class="step"><p class="step__m">' + s.min + '<small>мин</small></p><div><p class="step__t">' + esc(s.t) + '</p><p class="step__d">' + esc(s.d) + '</p></div></li>';
