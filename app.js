@@ -3,7 +3,7 @@
   'use strict';
 
   /* ===== настройки, которые меняются одной строкой ===== */
-  var BOT_USERNAME = '';            // впиши, например, 'lilia_chistovik_bot' после регистрации в BotFather
+  var BOT_USERNAME = 'LiliyaNikPsychology_bot';
   var FALLBACK_TG = 'https://t.me/lilu_zep';
 
   var CH = window.CH || {};
